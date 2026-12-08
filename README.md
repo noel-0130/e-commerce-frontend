@@ -67,6 +67,7 @@ cp .env.example .env.production
 ```env
 VITE_API_URL=http://localhost:3000
 VITE_GOOGLE_CLIENT_ID=your_google_client_id
+VITE_SENTRY_DSN=
 ```
 
 `.env.production` example:
@@ -74,10 +75,16 @@ VITE_GOOGLE_CLIENT_ID=your_google_client_id
 ```env
 VITE_API_URL=https://your-production-api.example.com
 VITE_GOOGLE_CLIENT_ID=your_production_google_client_id
+VITE_SENTRY_DSN=your_production_sentry_dsn
 ```
 
 Only variables prefixed with `VITE_` are exposed to the browser. On Vercel, the
 values set in Project Settings → Environment Variables override these files.
+
+Error monitoring uses Sentry. Set `VITE_SENTRY_DSN` for the runtime SDK, and set
+`SENTRY_AUTH_TOKEN` at build time so the Vite plugin can upload source maps (the
+org and project are configured in `vite.config.js`). On Vercel, add both under
+Project Settings → Environment Variables and redeploy.
 
 ### 4. Start Development Server
 
