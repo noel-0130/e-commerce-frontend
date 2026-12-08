@@ -18,14 +18,17 @@ export function AuthProvider({ children }) {
       const data = await apiRequest("/api/v1/auth/me")
       setUser(data.user)
       return data.user
-    } catch (error) {
+    } catch {
       setUser(null)
       return null
+    } finally {
+      setLoading(false)
     }
   }, [])
 
   useEffect(() => {
-    refreshUser().finally(() => setLoading(false))
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    refreshUser()
   }, [refreshUser])
   
   async function loginWithGoogle(credential) {
@@ -46,7 +49,7 @@ export function AuthProvider({ children }) {
   }
 
   async function registerWithEmail({ name, email, password }) {
-    const data = await apiRequest("/api/v1/auth/register", {
+    await apiRequest("/api/v1/auth/register", {
       method: "POST",
       body: JSON.stringify({ name, email, password }),
     })
@@ -85,6 +88,7 @@ export function AuthProvider({ children }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   return useContext(AuthContext)
 }
