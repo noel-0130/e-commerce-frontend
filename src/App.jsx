@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom"
+import * as Sentry from "@sentry/react"
 import { AuthProvider } from "./context/AuthContext.jsx"
 import { CartProvider } from "./context/CartContext.jsx"
 import Navbar from "./components/Navbar.jsx"
@@ -18,6 +19,8 @@ import LegalPage from "./pages/LegalPage.jsx"
 // Hide the navbar on full-page screens like /login
 const HIDE_NAVBAR_PATHS = ["/login"]
 
+const SentryRoutes = Sentry.wrapReactRouterRouting(Routes)
+
 function AppNavbar() {
   const { pathname } = useLocation()
   if (HIDE_NAVBAR_PATHS.includes(pathname)) return null
@@ -31,7 +34,7 @@ function App() {
         <BrowserRouter>
           <AppNavbar />
 
-          <Routes>
+          <SentryRoutes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/email-verified" element={<EmailVerified />} /> 
@@ -57,7 +60,7 @@ function App() {
             />
             <Route path="/privacy" element={<LegalPage type="privacy" />} />
             <Route path="/terms" element={<LegalPage type="terms" />} />
-          </Routes>
+          </SentryRoutes>
         </BrowserRouter>
       </CartProvider>
     </AuthProvider>
